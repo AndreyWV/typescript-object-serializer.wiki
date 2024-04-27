@@ -1,1 +1,1 @@
-Welcome to the typescript-object-serializer wiki!
+[Typescript Object-Serializer for extract config from `process.env`](./Typescript-Object-Serializer-for-extract-config-from-`process.env`)
