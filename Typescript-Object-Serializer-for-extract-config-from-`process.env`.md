@@ -46,6 +46,8 @@ class ConfigNamespaceExtractor<T> extends Extractor<T> {
 
 }
 
+
+// USAGE EXAMPLE
 const SerializerTransformNumber = {
     onDeserialize: (value: unknown): number | undefined => value ? Number(value) : undefined,
 };
