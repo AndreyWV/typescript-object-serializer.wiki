@@ -1,1 +1,1 @@
-Welcome to the typescript-object-serializer wiki!
+[Deep property extractor](./Deep-property-extractor)
