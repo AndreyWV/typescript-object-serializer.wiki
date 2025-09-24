@@ -6,7 +6,7 @@ import {
 } from 'typescript-object-serializer';
 
 // Extracts (or applies on serialization) deep property by path passed as string
-export class DeepExtractor<T = any> extends Extractor<T> {
+class DeepExtractor extends Extractor {
 
   public static byPath<C extends typeof DeepExtractor>(path: string): C {
     return class extends DeepExtractor {
@@ -39,12 +39,13 @@ export class DeepExtractor<T = any> extends Extractor<T> {
   }
 
   constructor(
-    protected key: string,
+    key: string,
+    modifier?: Modifier,
   ) {
-    super(key);
+    super(key, modifier);
   }
 
-  public extract(data: any): ExtractionResult<T | undefined> {
+  public extract(data: any): ExtractionResult {
     if (typeof data !== 'object' || data === null) {
       return {
         data: undefined,
@@ -52,17 +53,17 @@ export class DeepExtractor<T = any> extends Extractor<T> {
       };
     }
     return {
-      data: this.transformBeforeExtract(
+      data: this.modifier.onDeserialize(
         DeepExtractor.getObjectByPath(data, this.key.split('.')),
       ),
       path: this.key,
     };
   }
 
-  public apply(applyObject: any, value: T): void {
+  public apply(applyObject: any, value: unknown): void {
     const keys = this.key.split('.');
     const dataObject = DeepExtractor.getOrCreateObjectByPath(applyObject, keys.slice(0, -1));
-    dataObject[keys[keys.length - 1]] = this.transformBeforeApply(value);
+    dataObject[keys[keys.length - 1]] = this.modifier.onSerialize(value);
   }
 
 }
@@ -71,13 +72,13 @@ export class DeepExtractor<T = any> extends Extractor<T> {
 class Person {
 
   @property(DeepExtractor.byPath('data.person.age'))
-  public age: number;
+  public declare readonly age: number;
 
   @property(DeepExtractor.byPath('data.person.last_name'))
-  public lastName: string = 'Default';
+  public readonly lastName: string = 'Default';
 
   @property(DeepExtractor.byPath('data.person.first_name'))
-  public firstName: string;
+  public declare readonly firstName: string;
 
 }
 
