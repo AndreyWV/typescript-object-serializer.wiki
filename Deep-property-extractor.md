@@ -2,6 +2,7 @@
 import {
   ExtractionResult,
   Extractor,
+  Modifier,
 } from 'typescript-object-serializer';
 
 // Extracts (or applies on serialization) deep property by path passed as string
@@ -9,8 +10,8 @@ export class DeepExtractor<T = any> extends Extractor<T> {
 
   public static byPath<C extends typeof DeepExtractor>(path: string): C {
     return class extends DeepExtractor {
-      constructor() {
-        super(path);
+      constructor(_: string, modifier?: Modifier) {
+        super(path, modifier);
       }
     } as any;
   }
